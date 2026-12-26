@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>邀请函 · Canvas 分步绘制器</title>
+  <link rel="stylesheet" href="invitation.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">8</span>
+      <div class="brand-text">
+        <p class="brand-kicker">EXPERIMENT 08 · CANVAS</p>
+        <h1>邀请函 · 分步绘制器</h1>
+      </div>
+    </div>
+    <p class="topbar-note">Canvas 基础与 DOM 事件</p>
+  </header>
+
+  <main class="layout">
+    <aside class="steps-panel" aria-label="绘制步骤">
+      <div class="panel-title">
+        <h2>绘制步骤</h2>
+        <span>7 步</span>
+      </div>
+      <div class="steps" id="stepList">
+        <button type="button" class="step-btn" data-step="1">
+          <span class="step-no">5.1</span><span class="step-name">介绍</span><span class="step-state" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="step-btn" data-step="2">
+          <span class="step-no">5.2</span><span class="step-name">坐标系</span><span class="step-state" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="step-btn" data-step="3">
+          <span class="step-no">5.3.1</span><span class="step-name">直线</span><span class="step-state" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="step-btn" data-step="4">
+          <span class="step-no">5.3.2</span><span class="step-name">矩形</span><span class="step-state" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="step-btn" data-step="5">
+          <span class="step-no">5.3.3</span><span class="step-name">弧形</span><span class="step-state" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="step-btn" data-step="6">
+          <span class="step-no">5.3.4</span><span class="step-name">文本</span><span class="step-state" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="step-btn" data-step="7">
+          <span class="step-no">5.3.5</span><span class="step-name">图像</span><span class="step-state" aria-hidden="true"></span>
+        </button>
+      </div>
+      <p class="steps-tip">点击步骤切换，也可以用键盘 <kbd>←</kbd> <kbd>→</kbd></p>
+    </aside>
+
+    <section class="stage" aria-label="画布">
+      <div class="canvas-shell">
+        <canvas id="scene" aria-label="邀请函分步绘制的画布"></canvas>
+        <div class="canvas-empty" id="canvasEmpty">
+          <div>
+            <p class="empty-num">540 × 960</p>
+            <p class="empty-title">一张空白的 Canvas</p>
+            <p class="empty-desc">点击左侧步骤，从渐变背景开始，<br>一层一层把邀请函画出来。</p>
+          </div>
+        </div>
+      </div>
+      <div class="stage-bar">
+        <p class="step-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="stepHint">尚未开始 · 点击左侧步骤或按 → 开始</span>
+        </p>
+        <div class="controls" role="group" aria-label="步骤控制">
+          <button type="button" class="ctrl-btn" id="prevBtn">上一步</button>
+          <button type="button" class="ctrl-btn ctrl-primary" id="nextBtn">下一步</button>
+          <button type="button" class="ctrl-btn" id="allBtn">全部绘制</button>
+          <button type="button" class="ctrl-btn ctrl-ghost" id="resetBtn">清空重来</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="info-panel" aria-live="polite">
+      <div class="info-head">
+        <p class="eyebrow">STEP <span id="infoStep">0</span> / 7</p>
+        <h2 id="infoTitle">准备开始</h2>
+        <p id="infoDesc">点击左侧的步骤按钮，从渐变背景开始，一层一层把邀请函画出来。</p>
+      </div>
+      <div class="tags" id="infoTags"></div>
+      <div class="panel-block">
+        <h3>关键代码</h3>
+        <pre class="code"><code id="infoCode"></code></pre>
+      </div>
+      <div class="panel-block pitfalls">
+        <h3>易错点</h3>
+        <ul id="infoPitfalls"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="invitation.js"></script>
+</body>
+</html>
